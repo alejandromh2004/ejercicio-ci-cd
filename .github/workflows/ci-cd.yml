@@ -1,0 +1,30 @@
+name: CI/CD Pipeline
+
+# 1. EVENTS: Cuándo se dispara el pipeline
+on:
+  push:
+    branches:
+      - main
+      - master
+
+# 2. JOBS: Las 3 tareas que se van a ejecutar
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ejecutar test
+        run: echo "test"
+
+  build:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - name: Ejecutar build
+        run: echo "build"
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Ejecutar deploy
+        run: echo "deploy"
